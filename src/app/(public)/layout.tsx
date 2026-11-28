@@ -1,5 +1,6 @@
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { LecteurMusique } from "@/components/LecteurMusique";
 import { MesureAudience } from "@/components/MesureAudience";
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
@@ -9,6 +10,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
       <Header />
       <main id="contenu">{children}</main>
       <Footer />
+      <LecteurMusique />
       <MesureAudience />
     </>
   );

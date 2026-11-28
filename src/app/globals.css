@@ -41,5 +41,8 @@ body { top: 0 !important; }
 /* Caché vers le haut plutôt qu'à gauche : en arabe (droite à gauche), un décalage à gauche élargit la page */
 .skip-link { position: absolute; left: 1rem; top: -9999px; }
 .skip-link:focus { left: 1rem; top: 1rem; z-index: 100; background: #fff; padding: .5rem 1rem; }
+/* Barres animées du bouton de musique pendant la lecture */
+@keyframes egaliseur { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+.egaliseur > span { transform-origin: bottom; animation: egaliseur .9s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
