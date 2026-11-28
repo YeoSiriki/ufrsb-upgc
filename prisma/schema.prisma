@@ -1,0 +1,271 @@
+// Schéma de données — Plateforme VIH/SIDA UPGC
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN          // Administrateur principal
+  EDITEUR        // Éditeur de contenu
+  SCIENTIFIQUE   // Responsable scientifique
+  GESTIONNAIRE   // Gestionnaire des centres
+}
+
+enum StatutCentre {
+  BROUILLON
+  A_VERIFIER
+  VERIFIE
+  DESACTIVE
+}
+
+enum StatutPublication {
+  BROUILLON
+  EN_VALIDATION
+  PUBLIE
+  ARCHIVE
+}
+
+enum StatutSignalement {
+  EN_ATTENTE
+  EN_COURS
+  TRAITE
+  REJETE
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  nom          String
+  passwordHash String
+  role         Role
+  actif        Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  derniereConnexion DateTime?
+  journal      AuditLog[]
+}
+
+model Centre {
+  id               String       @id @default(cuid())
+  slug             String       @unique
+  nom              String
+  type             String       // CHU, CHR, Hôpital général, CSU, Centre de santé urbain, ONG / centre communautaire, Centre de dépistage volontaire, Centre de santé universitaire...
+  district         String       // district (dont districts autonomes d'Abidjan et de Yamoussoukro)
+  region           String
+  departement      String
+  ville            String
+  adresse          String
+  telephone        String?
+  email            String?
+  latitude         Float
+  longitude        Float
+  horaires         String?      // uniquement si confirmés
+  services         String[]     // ex. Test rapide, Dépistage en laboratoire, Autotest, Conseil, Prise en charge ARV, PrEP, TPE, PTME
+  coutInfo         String?      // gratuité/coût, uniquement si vérifié
+  statut           StatutCentre @default(BROUILLON)
+  publie           Boolean      @default(false)
+  sourceVerification String?    // ex. "PNLS — liste officielle 2026", "Appel au responsable du centre"
+  dateVerification DateTime?
+  verifiePar       String?
+  notesInternes    String?
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+  historique       CentreHistorique[]
+  signalements     Signalement[]
+}
+
+model CentreHistorique {
+  id        String   @id @default(cuid())
+  centreId  String
+  centre    Centre   @relation(fields: [centreId], references: [id], onDelete: Cascade)
+  auteur    String
+  action    String   // creation, modification, verification, publication, depublication, import, desactivation
+  details   Json?
+  createdAt DateTime @default(now())
+}
+
+model Categorie {
+  id     String @id @default(cuid())
+  nom    String
+  slug   String @unique
+  usage  String // ARTICLE | RESSOURCE | REALISATION
+  ordre  Int    @default(0)
+}
+
+model Article {
+  id          String            @id @default(cuid())
+  slug        String            @unique
+  titre       String
+  resume      String
+  contenu     String            // Markdown (HTML brut non interprété)
+  categorie   String            // actualite, campagne, activite-upgc, compte-rendu, journee-internationale
+  imageUrl    String?
+  videoUrl    String?
+  galerie     String[]
+  statut      StatutPublication @default(BROUILLON)
+  datePublication DateTime?     // programmation : visible seulement à partir de cette date
+  source      String?
+  valideParScientifique Boolean @default(false)
+  auteur      String?
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+}
+
+model Evenement {
+  id          String            @id @default(cuid())
+  slug        String            @unique
+  titre       String
+  description String
+  programme   String?           // Markdown
+  deroule     String[]          @default([]) // « 08:00 | Activité | précision » : suivi en direct sur /programme
+  lieu        String
+  dateDebut   DateTime
+  dateFin     DateTime?
+  afficheUrl  String?
+  statut      StatutPublication @default(BROUILLON)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+}
+
+// Vitrine de l'UFR : projets et fabrications, cérémonies, prix et distinctions
+model Realisation {
+  id          String            @id @default(cuid())
+  slug        String            @unique
+  categorie   String?           @map("type") // rubrique facultative : slug d'une catégorie « REALISATION », gérée par l'administrateur
+  titre       String
+  resume      String
+  description String?           // Markdown
+  photos      String[]          @default([]) // « adresse » ou « adresse | légende » ; la première sert de couverture
+  videoUrl    String?
+  date        DateTime?
+  lieu        String?
+  equipe      String?
+  distinction String?           // pour un prix : intitulé, rang, organisateur
+  statut      StatutPublication @default(BROUILLON)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+}
+
+model Ressource {
+  id            String            @id @default(cuid())
+  titre         String
+  description   String
+  categorie     String            // guide, brochure, depliant, affiche, document-scientifique, rapport-national, fiche-prevention, support-formation, video, lien
+  format        String            // PDF, Image, Vidéo, Lien
+  url           String
+  telechargeable Boolean          @default(false) // seulement si la diffusion est autorisée
+  source        String
+  dateDocument  String?
+  valideParScientifique Boolean   @default(false)
+  statut        StatutPublication @default(BROUILLON)
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+}
+
+model Faq {
+  id        String            @id @default(cuid())
+  question  String
+  reponse   String
+  theme     String            // comprendre, transmission, prevention, depistage, traitement, vie-quotidienne, droits
+  ordre     Int               @default(0)
+  source    String?
+  valideParScientifique Boolean @default(false)
+  statut    StatutPublication @default(BROUILLON)
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+}
+
+model Page {
+  id        String            @id @default(cuid())
+  slug      String            @unique
+  titre     String
+  contenu   String            // Markdown
+  statut    StatutPublication @default(BROUILLON)
+  datePublication DateTime?
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+}
+
+model Temoignage {
+  id          String            @id @default(cuid())
+  auteurAffiche String          // pseudonyme ou nom, uniquement avec autorisation explicite
+  profil      String            // personne vivant avec le VIH, acteur communautaire, professionnel de santé, étudiant...
+  contenu     String
+  consentementEclaire Boolean   @default(false)
+  dateConsentement DateTime?
+  valideParScientifique Boolean @default(false)
+  statut      StatutPublication @default(BROUILLON)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+}
+
+model Statistique {
+  id          String            @id @default(cuid())
+  libelle     String
+  valeur      String
+  perimetre   String            // Côte d'Ivoire | Monde | Afrique de l'Ouest et du Centre
+  annee       Int
+  source      String
+  sourceUrl   String?
+  precision   String?           // précision méthodologique (intervalle, estimation...)
+  ordre       Int               @default(0)
+  valideParScientifique Boolean @default(false)
+  statut      StatutPublication @default(BROUILLON)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+}
+
+model Signalement {
+  id          String            @id @default(cuid())
+  type        String            // adresse, telephone, plus-de-depistage, info-medicale, lien, autre
+  centreId    String?
+  centre      Centre?           @relation(fields: [centreId], references: [id], onDelete: SetNull)
+  pageUrl     String?
+  description String
+  contact     String?           // facultatif
+  statut      StatutSignalement @default(EN_ATTENTE)
+  reponseInterne String?
+  traitePar   String?
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+}
+
+model MessageContact {
+  id        String   @id @default(cuid())
+  nom       String
+  email     String
+  sujet     String
+  message   String
+  lu        Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  userEmail String?
+  action    String
+  entite    String
+  entiteId  String?
+  details   Json?
+  createdAt DateTime @default(now())
+}
+
+// Mesure d'audience respectueuse de la vie privée : aucun cookie, aucune IP, aucun identifiant.
+model VuePage {
+  id     String   @id @default(cuid())
+  jour   DateTime @db.Date
+  chemin String
+  vues   Int      @default(0)
+  @@unique([jour, chemin])
+}
+
+model Parametre {
+  cle    String @id
+  valeur String
+}

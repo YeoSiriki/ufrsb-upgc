@@ -1,0 +1,45 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --color-rouge: #C8102E;
+  --color-rouge-fonce: #9E0B23;
+  --color-rouge-clair: #FDECEF;
+  --color-bleu: #1E4E8C;
+  --color-bleu-fonce: #143766;
+  --color-bleu-clair: #EAF1FA;
+  --color-vert: #2E8B57;
+  --color-vert-fonce: #1F6B41;
+  --color-vert-clair: #E9F5EE;
+  --color-encre: #1A2433;
+  --font-sans: "Source Sans 3 Variable", system-ui, sans-serif;
+  --font-titre: "Montserrat Variable", system-ui, sans-serif;
+}
+
+/* Hauteur de l'en-tête fixe (plus haute quand le menu passe sur une seconde ligne) */
+html { scroll-padding-top: 130px; }
+@media (min-width: 48rem) { html { scroll-padding-top: 160px; } }
+@media (min-width: 64rem) { html { scroll-padding-top: 120px; } }
+body { color: var(--color-encre); background: #fff; }
+h1, h2, h3, .font-titre { font-family: var(--font-titre); }
+
+:focus-visible { outline: 3px solid var(--color-bleu); outline-offset: 2px; border-radius: 4px; }
+
+.prose blockquote { border-left-color: var(--color-rouge); background: var(--color-rouge-clair); padding: .75rem 1rem; border-radius: .5rem; font-style: normal; }
+.prose blockquote p:first-of-type::before, .prose blockquote p:last-of-type::after { content: none; }
+.prose table { display: block; overflow-x: auto; }
+.prose a { color: var(--color-bleu); }
+
+.leaflet-container { font-family: inherit; direction: ltr; }
+
+.barre-langues :focus-visible { outline-color: #fff; }
+
+/* Google Traduction : on masque sa barre et ses infobulles, le site a sa propre barre des langues */
+.skiptranslate iframe, .goog-te-banner-frame, #goog-gt-tt, .goog-te-balloon-frame, .VIpgJd-ZVi9od-ORHb-OEVmcd, .VIpgJd-ZVi9od-aZ2wEe-wOHMyf { display: none !important; }
+body { top: 0 !important; }
+.goog-text-highlight { background: none !important; box-shadow: none !important; }
+/* Caché vers le haut plutôt qu'à gauche : en arabe (droite à gauche), un décalage à gauche élargit la page */
+.skip-link { position: absolute; left: 1rem; top: -9999px; }
+.skip-link:focus { left: 1rem; top: 1rem; z-index: 100; background: #fff; padding: .5rem 1rem; }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

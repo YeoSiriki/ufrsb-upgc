@@ -1,0 +1,17 @@
+export type Mythe = { affirmation: string; reponse: "vrai" | "faux"; explication: string };
+
+// Format « Vrai ou Faux » — sources : OMS, ONUSIDA.
+export const MYTHES: Mythe[] = [
+  { affirmation: "On peut reconnaître une personne vivant avec le VIH à son apparence.", reponse: "faux", explication: "Une personne vivant avec le VIH peut paraître en parfaite santé pendant des années, surtout si elle est sous traitement. Seul un test permet de connaître son statut." },
+  { affirmation: "Le VIH se transmet par les piqûres de moustiques.", reponse: "faux", explication: "Le moustique n'injecte pas le sang d'une personne à une autre et le VIH ne peut pas se multiplier dans l'insecte. Aucune transmission par les moustiques n'a jamais été observée." },
+  { affirmation: "On peut partager un repas avec une personne vivant avec le VIH sans risque.", reponse: "vrai", explication: "Le VIH ne se transmet ni par la salive, ni par les couverts, ni par les aliments. Partager un repas est sans aucun risque." },
+  { affirmation: "Une personne vivant avec le VIH peut se marier.", reponse: "vrai", explication: "Oui. Avec un traitement efficace et une charge virale indétectable, elle ne transmet pas le virus à son ou sa partenaire par voie sexuelle (I = I). Le dépistage du couple et le suivi médical sont recommandés." },
+  { affirmation: "Une personne vivant avec le VIH peut avoir des enfants non infectés.", reponse: "vrai", explication: "Grâce au traitement pendant la grossesse et l'allaitement, à l'accouchement en structure de santé et au traitement préventif du nouveau-né (PTME), le risque de transmission devient très faible." },
+  { affirmation: "Il n'existe aucun traitement contre le VIH.", reponse: "faux", explication: "Les traitements antirétroviraux sont très efficaces : ils contrôlent durablement le virus. Ils ne permettent cependant pas encore de guérir, c'est-à-dire d'éliminer le virus de l'organisme ; ils doivent être pris à vie." },
+  { affirmation: "Une personne sous traitement peut vivre longtemps.", reponse: "vrai", explication: "Une personne dépistée tôt et qui prend régulièrement son traitement peut avoir une espérance de vie proche de celle de la population générale." },
+  { affirmation: "VIH et sida désignent exactement la même chose.", reponse: "faux", explication: "Le VIH est le virus. Le sida est le stade avancé de l'infection, lorsque le système immunitaire est très affaibli. Avec un traitement, la plupart des personnes vivant avec le VIH n'atteignent jamais ce stade." },
+  { affirmation: "On peut être infecté par le VIH sans présenter de symptômes.", reponse: "vrai", explication: "La phase asymptomatique peut durer de nombreuses années. Pendant ce temps, la personne peut transmettre le virus sans le savoir. D'où l'importance du dépistage." },
+  { affirmation: "Les plantes ou les prières peuvent guérir le VIH.", reponse: "faux", explication: "Aucun remède traditionnel, aucune pratique religieuse ni aucun « traitement miracle » n'a démontré son efficacité contre le VIH. Arrêter son traitement ARV pour ces pratiques met la vie en danger." },
+  { affirmation: "Avoir des rapports avec une personne vierge guérit du VIH.", reponse: "faux", explication: "C'est une croyance dangereuse et sans fondement, qui conduit à des violences sexuelles et à de nouvelles infections." },
+  { affirmation: "Le préservatif, bien utilisé, protège du VIH.", reponse: "vrai", explication: "Utilisé correctement à chaque rapport, le préservatif masculin ou féminin est très efficace contre le VIH et la plupart des autres IST." },
+];
