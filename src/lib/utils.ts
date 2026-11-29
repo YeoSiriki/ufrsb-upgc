@@ -8,6 +8,11 @@ export function slugify(s: string) {
     .slice(0, 80);
 }
 
+// Lien d'appel vers le premier numéro quand le champ en contient plusieurs (« 05 06 24 99 25 - 27 21 24 24 25 » ou « … / … »)
+export function lienAppel(telephone: string) {
+  return `tel:${telephone.split(/\s+-\s+|\//)[0].replace(/[^+\d]/g, "")}`;
+}
+
 export function formatDate(d: Date | string | null | undefined, withTime = false) {
   if (!d) return "—";
   const date = typeof d === "string" ? new Date(d) : d;

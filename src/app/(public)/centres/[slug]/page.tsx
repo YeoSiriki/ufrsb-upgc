@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { filtreCentresPublics } from "@/lib/data";
-import { formatDate } from "@/lib/utils";
+import { formatDate, lienAppel } from "@/lib/utils";
 
 export const revalidate = 120;
 
@@ -34,7 +34,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <div className="mt-8 flex flex-wrap gap-3">
         <a href={osm} target="_blank" rel="noopener noreferrer" className="rounded-full bg-bleu text-white px-5 py-2.5 font-bold">Voir sur la carte</a>
         <a href={`https://www.google.com/maps/dir/?api=1&destination=${c.latitude},${c.longitude}`} target="_blank" rel="noopener noreferrer" className="rounded-full bg-vert text-white px-5 py-2.5 font-bold">Obtenir l'itinéraire</a>
-        {c.telephone && <a href={`tel:${c.telephone.replace(/[^+\d]/g, "")}`} className="rounded-full bg-rouge text-white px-5 py-2.5 font-bold">Appeler</a>}
+        {c.telephone && <a href={lienAppel(c.telephone)} className="rounded-full bg-rouge text-white px-5 py-2.5 font-bold">Appeler</a>}
         <Link href={`/signaler?centre=${c.slug}`} className="rounded-full border-2 border-slate-300 px-5 py-2.5 font-bold">Signaler une information incorrecte</Link>
       </div>
     </div>

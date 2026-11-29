@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useMemo, useState } from "react";
 import type { CentrePublic } from "@/lib/data";
 import { DISTRICTS, TYPES_STRUCTURE, distanceKm } from "@/lib/geo";
-import { formatDate } from "@/lib/utils";
+import { formatDate, lienAppel } from "@/lib/utils";
 
 const Carte = dynamic(() => import("./CarteCentres"), { ssr: false, loading: () => <div className="h-full grid place-items-center bg-slate-100 rounded-2xl text-slate-500">Chargement de la carte…</div> });
 
@@ -166,7 +166,7 @@ function FicheCentre({ c, active, onVoir }: { c: CentrePublic & { distance: numb
         <button type="button" onClick={onVoir} className="rounded-full bg-bleu text-white px-4 py-2 text-sm font-bold">Voir sur la carte</button>
         <a href={gmaps} target="_blank" rel="noopener noreferrer" className="rounded-full bg-vert text-white px-4 py-2 text-sm font-bold">Obtenir l'itinéraire</a>
         <a href={itineraire} target="_blank" rel="noopener noreferrer" className="rounded-full border-2 border-vert text-vert-fonce px-3 py-1.5 text-sm font-bold">Itinéraire OSM</a>
-        {c.telephone && <a href={`tel:${c.telephone.replace(/[^+\d]/g, "")}`} className="rounded-full bg-rouge text-white px-4 py-2 text-sm font-bold">Appeler</a>}
+        {c.telephone && <a href={lienAppel(c.telephone)} className="rounded-full bg-rouge text-white px-4 py-2 text-sm font-bold">Appeler</a>}
         <Link href={`/signaler?centre=${c.slug}`} className="rounded-full border border-slate-300 px-3 py-1.5 text-sm font-semibold text-slate-700">Signaler une erreur</Link>
       </div>
     </li>
