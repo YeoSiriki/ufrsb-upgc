@@ -104,6 +104,40 @@ export async function changerStatutCentre(id: string, action: "verifier" | "publ
   redirect(`/admin/centres/${id}?ok=${action}`);
 }
 
+// Actions groupées depuis la liste : vérifier et publier, ou dépublier, les centres cochés.
+export async function traiterCentresGroupe(_e: EtatFormulaire, f: FormData): Promise<EtatFormulaire> {
+  let u;
+  try { u = await exigerEcriture("centres"); } catch (e) { return { erreur: (e as Error).message }; }
+  const ids = f.getAll("ids").map(String);
+  const action = f.get("action");
+  if (ids.length === 0) return { erreur: "Cochez au moins un centre." };
+  if (action !== "verifier-publier" && action !== "depublier") return { erreur: "Action inconnue." };
+  // Un centre désactivé n'est jamais republié en masse : il faut le rouvrir depuis sa fiche.
+  const centres = await prisma.centre.findMany({ where: { id: { in: ids }, statut: { not: "DESACTIVE" } } });
+  const ignores = ids.length - centres.length;
+  const operations = [];
+  if (action === "verifier-publier") {
+    const source = vide(f.get("source"));
+    const sansSource = centres.filter((c) => !c.sourceVerification);
+    if (sansSource.length && !source) return { erreur: `Indiquez la source de la vérification : ${sansSource.length} centre(s) coché(s) n'en ont pas (${sansSource.slice(0, 3).map((c) => c.nom).join(", ")}${sansSource.length > 3 ? "…" : ""}).` };
+    const date = new Date();
+    for (const c of centres) {
+      const data = { statut: "VERIFIE" as const, dateVerification: date, verifiePar: u.name, sourceVerification: c.sourceVerification ?? source, publie: true };
+      operations.push(prisma.centre.update({ where: { id: c.id }, data }), prisma.centreHistorique.create({ data: { centreId: c.id, auteur: u.email, action: "verifier-publier (groupé)", details: data as never } }));
+    }
+  } else {
+    for (const c of centres.filter((x) => x.publie)) {
+      operations.push(prisma.centre.update({ where: { id: c.id }, data: { publie: false } }), prisma.centreHistorique.create({ data: { centreId: c.id, auteur: u.email, action: "depublier (groupé)" } }));
+    }
+  }
+  await prisma.$transaction(operations);
+  const n = operations.length / 2;
+  await journaliser(u, `${action} (groupé)`, "centre", undefined, { nombre: n });
+  revalidatePath("/", "layout");
+  const fin = ignores ? ` ${ignores} centre(s) désactivé(s) ignoré(s).` : "";
+  return { ok: action === "verifier-publier" ? `${n} centre(s) vérifié(s) et publié(s) sur le site.${fin}` : `${n} centre(s) retiré(s) du site.${fin}` };
+}
+
 export async function supprimerCentre(id: string) {
   const u = await exigerEcriture("centres");
   const c = await prisma.centre.delete({ where: { id } });

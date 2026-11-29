@@ -20,6 +20,7 @@ En haut du tableau de bord, une liste indique ce qu'il reste à faire avant d'an
 1. **Ajouter** : Centres › « + Ajouter un centre ». Renseignez les champs ; cliquez sur la carte pour remplir les coordonnées GPS. N'indiquez horaires et coût **que s'ils sont confirmés**.
 2. **Vérifier** : sur la fiche, indiquez la source (ex. « Liste PNLS 2026 », « confirmé par téléphone le … ») puis « Marquer comme vérifié aujourd'hui ».
 3. **Publier** : « Publier sur le site » (possible uniquement pour un centre vérifié).
+   **Plusieurs centres d'un coup** : dans la liste, filtrez si besoin (ex. statut « À vérifier », un district), cochez les centres ou « Tout cocher », puis « ✓ Vérifier et publier la sélection ». Chaque centre garde sa propre source ; le champ « Source de la vérification » sert pour ceux qui n'en ont pas. « Retirer du site » dépublie la sélection. Chaque opération est inscrite dans l'historique des fiches et le journal.
 4. **Modifier** : si vous changez nom, adresse, téléphone, GPS, services, horaires ou coût d'un centre vérifié, il repasse automatiquement « À vérifier » et est dépublié jusqu'à nouvelle vérification.
 5. **Désactiver** une fiche obsolète, ou la **supprimer**.
 6. **Historique** : chaque fiche affiche l'historique de ses modifications.
