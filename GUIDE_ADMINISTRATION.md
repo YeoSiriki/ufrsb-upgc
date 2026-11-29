@@ -23,7 +23,7 @@ En haut du tableau de bord, une liste indique ce qu'il reste à faire avant d'an
 4. **Modifier** : si vous changez nom, adresse, téléphone, GPS, services, horaires ou coût d'un centre vérifié, il repasse automatiquement « À vérifier » et est dépublié jusqu'à nouvelle vérification.
 5. **Désactiver** une fiche obsolète, ou la **supprimer**.
 6. **Historique** : chaque fiche affiche l'historique de ses modifications.
-7. **Importer** : Centres › Importer. Téléchargez le modèle CSV, remplissez-le (Excel accepté), lancez d'abord une **simulation**, corrigez les erreurs signalées, puis importez. Les centres importés sont « À vérifier ».
+7. **Importer** : Centres › Importer. Téléchargez le modèle CSV, remplissez-le (Excel accepté), lancez d'abord une **simulation** : elle indique combien de centres seraient créés et combien existent déjà. Corrigez les erreurs signalées, puis importez. Un centre déjà présent (même ville, même nom, même écrit en abrégé : « HG de Koumassi » = « Hôpital général de Koumassi ») est mis à jour, jamais créé une seconde fois. Les centres importés sont « À vérifier » : réimporter un centre publié le dépublie jusqu'à nouvelle vérification.
 8. **Exporter** la liste complète en CSV.
 
 ## Signalements

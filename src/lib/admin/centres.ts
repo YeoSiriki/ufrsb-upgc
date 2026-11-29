@@ -121,7 +121,13 @@ const ALIAS: Record<string, string> = {
   source: "sourceVerification", sourceverification: "sourceVerification", "source de verification": "sourceVerification", notes: "notesInternes",
 };
 
-export type RapportImport = { crees: number; maj: number; erreurs: { ligne: number; message: string }[] } | { erreur: string } | undefined;
+// Nom comparable entre fichiers : « HG public de Bonoua » et « Hôpital général (HG) de Bonoua » désignent le même centre
+const ABREVIATIONS: Record<string, string> = { hg: "hopital-general", chr: "centre-hospitalier-regional", chu: "centre-hospitalier-universitaire", csu: "centre-de-sante-urbain", fsu: "formation-sanitaire-urbaine" };
+const MOTS_VIDES = new Set(["public", "de", "d", "du", "des", "la", "le", "l"]);
+const nomComparable = (nom: string) =>
+  slugify(nom.replace(/\([^)]*\)/g, " ")).split("-").flatMap((m) => (ABREVIATIONS[m] ?? m).split("-")).filter((m) => m && !MOTS_VIDES.has(m)).join("-");
+
+export type RapportImport = { crees: number; maj: number; simulation: boolean; erreurs: { ligne: number; message: string }[] } | { erreur: string } | undefined;
 
 export async function importerCentres(_e: RapportImport, f: FormData): Promise<RapportImport> {
   let u;
@@ -143,8 +149,8 @@ export async function importerCentres(_e: RapportImport, f: FormData): Promise<R
   if (lignes.length > 5000) return { erreur: "5 000 lignes maximum par import." };
 
   const regionsConnues = new Map(DISTRICTS.flatMap((d) => d.regions.map((r) => [slugify(r), { r, d: d.nom }])));
-  const rapport = { crees: 0, maj: 0, erreurs: [] as { ligne: number; message: string }[] };
   const dryRun = f.get("simulation") === "on";
+  const rapport = { crees: 0, maj: 0, simulation: dryRun, erreurs: [] as { ligne: number; message: string }[] };
   for (const [i, brut] of lignes.entries()) {
     const l: Record<string, unknown> = {};
     for (const [k, v] of Object.entries(brut)) { const cle = ALIAS[k.trim().toLowerCase()]; if (cle) l[cle] = v; }
@@ -158,8 +164,9 @@ export async function importerCentres(_e: RapportImport, f: FormData): Promise<R
     };
     const p = schema.safeParse(candidat);
     if (!p.success) { rapport.erreurs.push({ ligne: i + 2, message: p.error.issues.map((x) => `${x.path.join(".")} : ${x.message}`).join(" · ") }); continue; }
-    if (dryRun) { rapport.crees++; continue; }
-    const existant = await prisma.centre.findFirst({ where: { nom: { equals: p.data.nom, mode: "insensitive" }, ville: { equals: p.data.ville, mode: "insensitive" } } });
+    const memeVille = await prisma.centre.findMany({ where: { ville: { equals: p.data.ville, mode: "insensitive" } }, select: { id: true, nom: true } });
+    const existant = memeVille.find((c) => nomComparable(c.nom) === nomComparable(p.data.nom));
+    if (dryRun) { if (existant) rapport.maj++; else rapport.crees++; continue; }
     // Les centres importés sont toujours « À vérifier » et non publiés : la vérification reste obligatoire.
     if (existant) {
       await prisma.centre.update({ where: { id: existant.id }, data: { ...p.data, statut: "A_VERIFIER", publie: false } });
