@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { NAV_PLUS, NAV_PRINCIPALE } from "./nav";
+import { NAV_PLUS, NAV_PRINCIPALE, estActif, type LienNav } from "./nav";
 
 // Menu des téléphones : bouton « hamburger » qui déroule la liste des rubriques sous l'en-tête.
 export function MenuMobile() {
@@ -26,10 +26,10 @@ export function MenuMobile() {
     };
   }, [ouvert]);
 
-  const lien = (n: { href: string; label: string }) => (
+  const lien = (n: LienNav) => (
     <li key={n.href}>
-      <Link href={n.href} onClick={() => setOuvert(false)} aria-current={chemin === n.href ? "page" : undefined}
-        className={`block rounded-lg px-3 py-2.5 ${chemin === n.href ? "bg-bleu-clair text-bleu-fonce font-semibold" : "hover:bg-slate-50"}`}>{n.label}</Link>
+      <Link href={n.href} onClick={() => setOuvert(false)} aria-current={estActif(chemin, n) ? "page" : undefined}
+        className={`block rounded-lg border-s-4 px-3 py-2.5 ${estActif(chemin, n) ? "border-rouge bg-rouge-clair font-semibold text-rouge" : "border-transparent hover:bg-slate-50"}`}>{n.label}</Link>
     </li>
   );
 
