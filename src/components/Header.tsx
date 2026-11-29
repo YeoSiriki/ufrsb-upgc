@@ -8,7 +8,7 @@ export function Header() {
   return (
     <>
       <BarreLangues />
-      <header className="sticky top-0 z-[1000] bg-white/95 backdrop-blur border-b border-slate-200">
+      <header className="sticky top-0 z-[1600] bg-white/95 backdrop-blur border-b border-slate-200">
         <div className="h-1 bg-gradient-to-r from-rouge via-bleu to-vert" />
         <div className="mx-auto max-w-7xl px-4 flex items-center gap-3 py-2">
           <Link href="/" className="flex items-center gap-2 shrink-0" aria-label="Accueil — Plateforme VIH/SIDA de l'UPGC">
@@ -25,11 +25,11 @@ export function Header() {
               <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" /></svg>
               <span className="hidden sm:inline">Trouver un centre de dépistage</span><span className="sm:hidden">Trouver un centre</span>
             </Link>
+            <MenuMobile />
           </div>
         </div>
         {/* Portables et tablettes : le même menu horizontal, sur une seconde ligne */}
         <NavPrincipale className="hidden md:flex xl:hidden border-t border-slate-100 px-4" />
-        <MenuMobile />
       </header>
     </>
   );

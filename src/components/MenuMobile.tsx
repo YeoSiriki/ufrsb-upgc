@@ -1,26 +1,58 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { NAV_PLUS, NAV_PRINCIPALE } from "./nav";
 
-// Menu horizontal des téléphones : tous les liens sur une ligne, que l'on fait défiler du doigt.
+// Menu des téléphones : bouton « hamburger » qui déroule la liste des rubriques sous l'en-tête.
 export function MenuMobile() {
   const chemin = usePathname();
-  const liste = useRef<HTMLUListElement>(null);
+  const [ouvert, setOuvert] = useState(false);
+  const bouton = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
-    liste.current?.querySelector("[aria-current=page]")?.scrollIntoView({ block: "nearest", inline: "center" });
-  }, [chemin]);
+    if (!ouvert) return;
+    const fermer = () => setOuvert(false);
+    const clavier = (e: KeyboardEvent) => { if (e.key === "Escape") { fermer(); bouton.current?.focus(); } };
+    // En passant au format tablette (rotation de l'écran), le menu horizontal reprend la main.
+    const tablette = matchMedia("(min-width: 768px)");
+    document.documentElement.style.overflow = "hidden";
+    document.addEventListener("keydown", clavier);
+    tablette.addEventListener("change", fermer);
+    return () => {
+      document.documentElement.style.overflow = "";
+      document.removeEventListener("keydown", clavier);
+      tablette.removeEventListener("change", fermer);
+    };
+  }, [ouvert]);
+
+  const lien = (n: { href: string; label: string }) => (
+    <li key={n.href}>
+      <Link href={n.href} onClick={() => setOuvert(false)} aria-current={chemin === n.href ? "page" : undefined}
+        className={`block rounded-lg px-3 py-2.5 ${chemin === n.href ? "bg-bleu-clair text-bleu-fonce font-semibold" : "hover:bg-slate-50"}`}>{n.label}</Link>
+    </li>
+  );
+
   return (
-    <nav aria-label="Navigation principale" className="md:hidden relative border-t border-slate-100">
-      <ul ref={liste} className="flex gap-1 overflow-x-auto px-4 py-1.5 text-sm font-medium whitespace-nowrap [scrollbar-width:none]">
-        {[...NAV_PRINCIPALE, ...NAV_PLUS].filter((n) => n.href !== "/centres").map((n) => (
-          <li key={n.href} className="shrink-0">
-            <Link href={n.href} aria-current={chemin === n.href ? "page" : undefined} className={`block rounded-full px-3 py-1.5 ${chemin === n.href ? "bg-bleu-clair text-bleu-fonce font-semibold" : "hover:bg-slate-50"}`}>{n.label}</Link>
-          </li>
-        ))}
-      </ul>
-      <div className="pointer-events-none absolute inset-y-0 end-0 w-8 bg-gradient-to-l from-white rtl:bg-gradient-to-r" aria-hidden="true" />
-    </nav>
+    <div className="md:hidden">
+      <button ref={bouton} type="button" onClick={() => setOuvert(!ouvert)} aria-expanded={ouvert} aria-controls="menu-mobile"
+        className="grid h-11 w-11 place-items-center rounded-full border border-slate-200 text-bleu-fonce hover:bg-bleu-clair">
+        <span className="sr-only">Menu</span>
+        <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+          {ouvert ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+        </svg>
+      </button>
+      {ouvert && (
+        <div className="absolute inset-x-0 top-full h-[100dvh]">
+          <div className="absolute inset-0 bg-encre/40" onClick={() => setOuvert(false)} aria-hidden="true" />
+          <nav id="menu-mobile" aria-label="Navigation principale"
+            className="relative max-h-[calc(100dvh-7rem)] overflow-y-auto border-t border-slate-200 bg-white px-4 pb-5 pt-2 shadow-xl">
+            <ul className="text-[15px] font-medium">{NAV_PRINCIPALE.map(lien)}</ul>
+            <p className="mt-3 border-t border-slate-100 px-3 pb-1 pt-3 text-xs font-bold uppercase tracking-wider text-slate-500">Plus</p>
+            <ul className="text-[15px] font-medium">{NAV_PLUS.map(lien)}</ul>
+          </nav>
+        </div>
+      )}
+    </div>
   );
 }
