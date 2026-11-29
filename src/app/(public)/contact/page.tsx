@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/Hero";
 import { FormContact } from "@/components/public/Formulaires";
+import { ReseauxSociaux } from "@/components/ReseauxSociaux";
 import { getParametresPublics } from "@/lib/data";
 
 export const metadata: Metadata = { title: "Contact", description: "Contacter l'équipe de la plateforme VIH/SIDA de l'UFR des Sciences Biologiques de l'UPGC." };
@@ -16,9 +17,13 @@ export default async function Page() {
         <aside className="space-y-4">
           <div className="rounded-2xl bg-bleu-clair p-5">
             <h2 className="font-bold text-bleu-fonce">Coordonnées officielles</h2>
-            <p className="mt-2">{p.contact_adresse || "UFR des Sciences Biologiques, Université Peleforo Gon Coulibaly, Korhogo"}</p>
+            <p className="mt-2">{p.contact_adresse || "UFR des Sciences Biologiques, Université Peleforo Gon Coulibaly, BP 1328 Korhogo"}</p>
             {p.contact_telephone && <p>Tél. : {p.contact_telephone}</p>}
             {p.contact_email && <p>Courriel : {p.contact_email}</p>}
+          </div>
+          <div className="rounded-2xl border border-slate-200 p-5">
+            <h2 className="font-bold text-bleu-fonce">Suivre l&apos;université</h2>
+            <ReseauxSociaux avecNoms className="mt-3" />
           </div>
           <div className="rounded-2xl bg-rouge text-white p-5">
             <h2 className="font-bold">Urgence médicale ou exposition au VIH ?</h2>

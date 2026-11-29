@@ -1,4 +1,5 @@
 import { prisma } from "./prisma";
+import { RESEAUX_SOCIAUX } from "@/content/accueil";
 import type { Prisma } from "@prisma/client";
 
 // Règle centrale : seuls les centres VÉRIFIÉS et publiés sont visibles du public.
@@ -58,6 +59,16 @@ export const getCategories = (usage: "ARTICLE" | "RESSOURCE" | "REALISATION") =>
 export async function getParametres() {
   const rows = await prisma.parametre.findMany();
   return Object.fromEntries(rows.map((r) => [r.cle, r.valeur])) as Record<string, string>;
+}
+
+// Réseaux sociaux de l'université : lien officiel par défaut, remplacé par le paramètre s'il existe, masqué s'il a été vidé.
+export async function getReseauxSociaux() {
+  let p: Record<string, string> = {};
+  try { p = await getParametres(); } catch {}
+  return RESEAUX_SOCIAUX.flatMap((r) => {
+    const url = r.cle in p ? p[r.cle] : r.url;
+    return url && !estProvisoire(url) ? [{ ...r, url }] : [];
+  });
 }
 
 // Textes d'attente des données initiales (« À renseigner », « sera précisé ici »…) : jamais affichés comme une vraie valeur

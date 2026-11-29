@@ -128,7 +128,7 @@ async function main() {
 
   await prisma.parametre.upsert({ where: { cle: "contact_email" }, update: {}, create: { cle: "contact_email", valeur: "À renseigner (adresse officielle de l'UFR)" } });
   await prisma.parametre.upsert({ where: { cle: "contact_telephone" }, update: {}, create: { cle: "contact_telephone", valeur: "À renseigner" } });
-  await prisma.parametre.upsert({ where: { cle: "contact_adresse" }, update: {}, create: { cle: "contact_adresse", valeur: "UFR des Sciences Biologiques, Université Peleforo Gon Coulibaly, Korhogo, Côte d'Ivoire" } });
+  await prisma.parametre.upsert({ where: { cle: "contact_adresse" }, update: {}, create: { cle: "contact_adresse", valeur: "UFR des Sciences Biologiques, Université Peleforo Gon Coulibaly, BP 1328 Korhogo, Côte d'Ivoire" } });
   await prisma.parametre.upsert({ where: { cle: "responsables_scientifiques" }, update: {}, create: { cle: "responsables_scientifiques", valeur: "À désigner par l'UFR des Sciences Biologiques" } });
 
   console.log("Seed terminé. Comptes :", comptes.map((c) => `${c.email} (${c.role})`).join(", "));

@@ -63,4 +63,4 @@ Heures de Côte d'Ivoire. Le jour de l'événement, le bouton **« Suivre le pro
 - **Utilisateurs et rôles** : créer un compte (mot de passe de 10 caractères minimum avec lettres et chiffres, à transmettre de façon sécurisée), changer un rôle, réinitialiser un mot de passe, désactiver un compte.
 - **Messages reçus** : messages du formulaire de contact, supprimés automatiquement après 12 mois.
 - **Journal des actions** : connexions, créations, modifications, suppressions, imports, exports.
-- **Paramètres** : coordonnées officielles, responsables scientifiques, directeur de la publication et hébergeur (mentions légales). Un champ vide ou qui commence par « À renseigner » n'est pas affiché sur le site.
+- **Paramètres** : coordonnées officielles, responsables scientifiques, directeur de la publication et hébergeur (mentions légales). Un champ vide ou qui commence par « À renseigner » n'est pas affiché sur le site. Les liens Facebook, LinkedIn, X et YouTube de l'université (pied de page et page Contact) sont pré-remplis ; seul un lien commençant par `https://` est accepté, et vider un champ masque ce réseau.

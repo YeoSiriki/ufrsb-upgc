@@ -99,6 +99,11 @@ export async function changerMonMotDePasse(_e: EtatFormulaire, f: FormData): Pro
 export async function enregistrerParametres(_e: EtatFormulaire, f: FormData): Promise<EtatFormulaire> {
   let u;
   try { u = await exigerEcriture("parametres"); } catch (e) { return { erreur: (e as Error).message }; }
+  // Les liens des réseaux sont affichés tels quels : uniquement des adresses https (ou vide pour masquer)
+  for (const [cle, valeur] of f.entries()) {
+    const v = String(valeur).trim();
+    if (cle.startsWith("p_reseau_") && v && !/^https:\/\/[^\s"<>]+$/.test(v)) return { erreur: `Lien invalide pour ${cle.slice(9)} : il doit commencer par https:// et ne pas contenir d'espace.` };
+  }
   for (const [cle, valeur] of f.entries()) {
     if (!cle.startsWith("p_")) continue;
     const k = cle.slice(2);

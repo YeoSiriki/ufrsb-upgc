@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getParametresPublics } from "@/lib/data";
 import { LIENS_OFFICIELS } from "@/content/accueil";
+import { ReseauxSociaux } from "./ReseauxSociaux";
 
 export async function Footer() {
   let p: Record<string, string | undefined> = {};
@@ -35,11 +36,13 @@ export async function Footer() {
         <div>
           <h2 className="font-bold mb-3">Contact</h2>
           <address className="not-italic text-sm text-blue-100 space-y-1">
-            <p>{p.contact_adresse || "UFR des Sciences Biologiques, UPGC, Korhogo"}</p>
+            <p>{p.contact_adresse || "UFR des Sciences Biologiques, UPGC, BP 1328 Korhogo"}</p>
             {p.contact_telephone && <p>Tél. : {p.contact_telephone}</p>}
             {p.contact_email && <p>Courriel : {p.contact_email}</p>}
           </address>
           <Link href="/contact" className="mt-4 inline-block rounded-full bg-white text-bleu-fonce px-4 py-2 text-sm font-bold">Nous écrire</Link>
+          <h2 className="font-bold mt-6 mb-3">Suivre l&apos;université</h2>
+          <ReseauxSociaux />
         </div>
       </div>
       <div className="border-t border-white/15">
