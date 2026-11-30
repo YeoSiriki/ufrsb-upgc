@@ -44,5 +44,10 @@ body { top: 0 !important; }
 /* Barres animées du bouton de musique pendant la lecture */
 @keyframes egaliseur { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
 .egaliseur > span { transform-origin: bottom; animation: egaliseur .9s ease-in-out infinite; }
+/* Invitation à écouter : halo qui pulse autour du bouton, arrivée en rebond de la bulle (désactivés si le visiteur réduit les animations) */
+@keyframes halo-musique { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(1.5); opacity: 0; } }
+.halo-musique { animation: halo-musique 1.8s ease-out infinite; }
+@keyframes bulle-musique { 0% { opacity: 0; transform: translateY(8px) scale(.95); } 60% { opacity: 1; transform: translateY(-3px) scale(1.02); } 100% { opacity: 1; transform: none; } }
+.bulle-musique { animation: bulle-musique .45s ease-out both; }
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
