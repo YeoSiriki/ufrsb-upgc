@@ -1,31 +1,22 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-// Le visiteur qui a fermé l'invitation ou lancé la musique ne la revoit pas (mémorisé dans ce navigateur).
-const CLE_INVITATION = "musique-invitation-vue";
-
 // Musique du site, lancée par le visiteur (les navigateurs bloquent le son automatique).
 // Placé dans la mise en page publique, le lecteur continue de jouer d'une page à l'autre.
 // preload="none" : le fichier n'est téléchargé qu'au premier clic, pour économiser les données mobiles.
 export function LecteurMusique() {
   const audio = useRef<HTMLAudioElement>(null);
   const [etat, setEtat] = useState<"arret" | "chargement" | "lecture" | "erreur">("arret");
-  // Invitation à écouter : halo autour du bouton dès l'arrivée, puis bulle « Cliquez sur moi » après 3 secondes.
-  const [invitation, setInvitation] = useState<"aucune" | "halo" | "bulle">("aucune");
+  // Invitation à écouter, à chaque chargement du site : halo autour du bouton dès l'arrivée, puis bulle
+  // « Cliquez sur moi » après 3 secondes. Fermée ou suivie, elle ne revient qu'à la prochaine actualisation.
+  const [invitation, setInvitation] = useState<"aucune" | "halo" | "bulle">("halo");
 
   useEffect(() => {
-    let vue = false;
-    try { vue = localStorage.getItem(CLE_INVITATION) === "1"; } catch {}
-    if (vue) return;
-    setInvitation("halo");
     const t = setTimeout(() => setInvitation((i) => (i === "halo" ? "bulle" : i)), 3000);
     return () => clearTimeout(t);
   }, []);
 
-  const fermerInvitation = () => {
-    setInvitation("aucune");
-    try { localStorage.setItem(CLE_INVITATION, "1"); } catch {}
-  };
+  const fermerInvitation = () => setInvitation("aucune");
 
   const basculer = () => {
     const a = audio.current;
