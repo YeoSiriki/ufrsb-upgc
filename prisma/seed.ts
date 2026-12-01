@@ -52,7 +52,7 @@ async function main() {
   }
 
   if ((await prisma.statistique.count()) === 0) {
-    const src = "ONUSIDA — Global HIV Factsheet 2026 (estimations 2025)";
+    const src = "ONUSIDA : Global HIV Factsheet 2026 (estimations 2025)";
     const url = "https://www.unaids.org/sites/default/files/2026-07/2026_UNAIDS_Global_HIV_Factsheet_en.pdf";
     const mondiales = [
       ["Personnes vivant avec le VIH dans le monde", "41,0 millions", "Intervalle d'estimation : 35,3 – 47,5 millions"],
@@ -64,8 +64,8 @@ async function main() {
       await prisma.statistique.create({ data: { libelle, valeur, precision, perimetre: "Monde", annee: 2025, source: src, sourceUrl: url, ordre: i, statut: "PUBLIE", valideParScientifique: false } });
     }
     // Chiffres nationaux : laissés EN VALIDATION. Ils ne s'affichent qu'une fois vérifiés auprès du PNLS / ONUSIDA par le responsable scientifique.
-    await prisma.statistique.create({ data: { libelle: "Nouvelles infections à VIH en Côte d'Ivoire", valeur: "8 209", perimetre: "Côte d'Ivoire", annee: 2024, source: "Chiffre repris par l'Agence Ivoirienne de Presse (AIP), 1er décembre 2025 — à vérifier auprès du PNLS / ONUSIDA avant publication", sourceUrl: "https://www.aip.ci/285825/aip-38eme-journee-mondiale-de-lutte-contre-le-sida-8-209-nouvelles-infections-et-8-366-deces-lies-au-sida-en-cote-divoire-en-2024/", ordre: 10, statut: "EN_VALIDATION" } });
-    await prisma.statistique.create({ data: { libelle: "Décès liés au sida en Côte d'Ivoire", valeur: "8 366", perimetre: "Côte d'Ivoire", annee: 2024, source: "Chiffre repris par l'Agence Ivoirienne de Presse (AIP), 1er décembre 2025 — à vérifier auprès du PNLS / ONUSIDA avant publication", sourceUrl: "https://www.aip.ci/285825/aip-38eme-journee-mondiale-de-lutte-contre-le-sida-8-209-nouvelles-infections-et-8-366-deces-lies-au-sida-en-cote-divoire-en-2024/", ordre: 11, statut: "EN_VALIDATION" } });
+    await prisma.statistique.create({ data: { libelle: "Nouvelles infections à VIH en Côte d'Ivoire", valeur: "8 209", perimetre: "Côte d'Ivoire", annee: 2024, source: "Chiffre repris par l'Agence Ivoirienne de Presse (AIP), 1er décembre 2025, à vérifier auprès du PNLS / ONUSIDA avant publication", sourceUrl: "https://www.aip.ci/285825/aip-38eme-journee-mondiale-de-lutte-contre-le-sida-8-209-nouvelles-infections-et-8-366-deces-lies-au-sida-en-cote-divoire-en-2024/", ordre: 10, statut: "EN_VALIDATION" } });
+    await prisma.statistique.create({ data: { libelle: "Décès liés au sida en Côte d'Ivoire", valeur: "8 366", perimetre: "Côte d'Ivoire", annee: 2024, source: "Chiffre repris par l'Agence Ivoirienne de Presse (AIP), 1er décembre 2025, à vérifier auprès du PNLS / ONUSIDA avant publication", sourceUrl: "https://www.aip.ci/285825/aip-38eme-journee-mondiale-de-lutte-contre-le-sida-8-209-nouvelles-infections-et-8-366-deces-lies-au-sida-en-cote-divoire-en-2024/", ordre: 11, statut: "EN_VALIDATION" } });
   }
 
   if ((await prisma.faq.count()) === 0) {
@@ -91,7 +91,7 @@ async function main() {
     await prisma.evenement.create({
       data: {
         slug: "ceremonie-montee-des-couleurs-7-decembre-2026",
-        titre: "Cérémonie de montée des couleurs — Journée mondiale de lutte contre le sida",
+        titre: "Cérémonie de montée des couleurs de la Journée mondiale de lutte contre le sida",
         description: "Cérémonie organisée par l'UFR des Sciences Biologiques à l'Université Peleforo GON COULIBALY, à l'occasion de la Journée mondiale de lutte contre le sida et du lancement de la plateforme.",
         lieu: "Université Peleforo GON COULIBALY, Korhogo",
         dateDebut: new Date("2026-12-07T08:00:00Z"), // lundi 7 décembre 2026 (cérémonie de l'UFR)

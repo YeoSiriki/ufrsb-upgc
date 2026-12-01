@@ -31,8 +31,8 @@ export default async function Centre({ params, searchParams }: { params: Promise
               <div className="flex justify-between"><dt>Statut</dt><dd><Badge v={c.statut} /></dd></div>
               <div className="flex justify-between"><dt>Publié</dt><dd className="font-semibold">{c.publie ? "Oui" : "Non"}</dd></div>
               <div className="flex justify-between"><dt>Vérifié le</dt><dd>{formatDate(c.dateVerification)}</dd></div>
-              <div className="flex justify-between gap-2"><dt>Par</dt><dd className="text-right">{c.verifiePar ?? "—"}</dd></div>
-              <div><dt>Source</dt><dd className="text-slate-600">{c.sourceVerification ?? "—"}</dd></div>
+              <div className="flex justify-between gap-2"><dt>Par</dt><dd className="text-right">{c.verifiePar ?? "Non renseigné"}</dd></div>
+              <div><dt>Source</dt><dd className="text-slate-600">{c.sourceVerification ?? "Non renseignée"}</dd></div>
             </dl>
             {ecrire && (
               <div className="mt-4 space-y-3">
@@ -57,7 +57,7 @@ export default async function Centre({ params, searchParams }: { params: Promise
             <ol className="mt-2 text-xs space-y-2 max-h-96 overflow-y-auto">
               {c.historique.map((h) => (
                 <li key={h.id} className="border-l-2 border-slate-200 pl-2">
-                  <p><strong>{h.action}</strong> — {formatDate(h.createdAt, true)}</p>
+                  <p><strong>{h.action}</strong> · {formatDate(h.createdAt, true)}</p>
                   <p className="text-slate-500">{h.auteur}</p>
                   {h.details && typeof h.details === "object" && Object.keys(h.details).length > 0 && <p className="text-slate-500 break-words">{Object.keys(h.details as object).join(", ")}</p>}
                 </li>

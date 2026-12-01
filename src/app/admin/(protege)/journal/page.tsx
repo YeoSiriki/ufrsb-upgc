@@ -14,7 +14,7 @@ export default async function Journal({ searchParams }: { searchParams: Promise<
       <Carte className="p-0 overflow-x-auto">
         <table className="w-full text-sm">
           <thead className="bg-slate-50 text-left"><tr><th className="px-4 py-2">Date</th><th className="px-4 py-2">Utilisateur</th><th className="px-4 py-2">Action</th><th className="px-4 py-2">Élément</th><th className="px-4 py-2">Détails</th></tr></thead>
-          <tbody>{logs.map((l) => <tr key={l.id} className="border-t border-slate-100"><td className="px-4 py-2 whitespace-nowrap">{formatDate(l.createdAt, true)}</td><td className="px-4 py-2">{l.userEmail ?? "—"}</td><td className="px-4 py-2">{l.action}</td><td className="px-4 py-2">{l.entite}</td><td className="px-4 py-2 text-xs text-slate-500 max-w-md truncate">{l.details ? JSON.stringify(l.details) : ""}</td></tr>)}</tbody>
+          <tbody>{logs.map((l) => <tr key={l.id} className="border-t border-slate-100"><td className="px-4 py-2 whitespace-nowrap">{formatDate(l.createdAt, true)}</td><td className="px-4 py-2">{l.userEmail ?? ""}</td><td className="px-4 py-2">{l.action}</td><td className="px-4 py-2">{l.entite}</td><td className="px-4 py-2 text-xs text-slate-500 max-w-md truncate">{l.details ? JSON.stringify(l.details) : ""}</td></tr>)}</tbody>
         </table>
       </Carte>
     </div>

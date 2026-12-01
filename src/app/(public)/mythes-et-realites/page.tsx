@@ -14,7 +14,7 @@ export default function Page() {
       <Hero titre="Mythes et réalités" sousTitre="Les fausses informations nourrissent la peur et la discrimination. Testez vos idées reçues." couleur="rouge" />
       <div className="mx-auto max-w-7xl px-4 py-10">
         <VraiFaux mythes={MYTHES} />
-        <div className="mt-10"><Partage titre="Vrai ou faux sur le VIH/SIDA — testez vos connaissances" /></div>
+        <div className="mt-10"><Partage titre="Vrai ou faux sur le VIH/SIDA : testez vos connaissances" /></div>
         <Sources sources={[S.omsVih, S.onusida]} miseAJour="27 novembre 2026" />
       </div>
     </>

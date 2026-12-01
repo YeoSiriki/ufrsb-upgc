@@ -21,7 +21,7 @@ export default async function Liste({ params, searchParams }: { params: Promise<
   if (sp.statut && hasStatut) where.statut = sp.statut;
   const rows = await (prisma as unknown as Record<string, { findMany: Function }>)[ent.modele].findMany({ where, orderBy: ent.ordre, take: 300 }) as Record<string, unknown>[];
   const label = (n: string) => ent.champs.find((c) => c.nom === n)?.label ?? (n === "slug" ? "Adresse" : n);
-  const aff = (v: unknown) => v instanceof Date ? formatDate(v, true) : typeof v === "boolean" ? (v ? "Oui" : "Non") : v == null ? "—" : String(v);
+  const aff = (v: unknown) => v instanceof Date ? formatDate(v, true) : typeof v === "boolean" ? (v ? "Oui" : "Non") : v == null ? "" : String(v);
   const champs = await resoudreOptions(ent.champs); // libellés des listes (statuts, catégories, rubriques)
   const affColonne = (c: string, v: unknown) => champs.find((x) => x.nom === c)?.optionsResolues?.find(([k]) => k === v)?.[1] || aff(v);
   return (

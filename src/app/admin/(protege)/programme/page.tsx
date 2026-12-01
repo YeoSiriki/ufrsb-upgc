@@ -37,7 +37,7 @@ export default async function ProgrammeDuJour({ searchParams }: { searchParams: 
           <form className="flex flex-wrap items-end gap-2">
             <label className="text-sm font-semibold">Événement
               <select name="evenement" defaultValue={e.id} className="mt-1 block rounded-lg border border-slate-300 px-3 py-2">
-                {evenements.map((x) => <option key={x.id} value={x.id}>{`${formatDate(x.dateDebut)} — ${x.titre}`}</option>)}
+                {evenements.map((x) => <option key={x.id} value={x.id}>{`${formatDate(x.dateDebut)} · ${x.titre}`}</option>)}
               </select>
             </label>
             <button className="rounded-lg bg-slate-800 px-4 py-2 text-sm font-semibold text-white">Afficher</button>

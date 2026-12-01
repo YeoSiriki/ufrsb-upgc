@@ -11,12 +11,12 @@ export function Header() {
       <header className="sticky top-0 z-[1600] bg-white/95 backdrop-blur border-b border-slate-200">
         <div className="h-1 bg-gradient-to-r from-rouge via-bleu to-vert" />
         <div className="mx-auto max-w-7xl px-4 flex items-center gap-3 py-2">
-          <Link href="/" className="flex items-center gap-2 shrink-0" aria-label="Accueil — Plateforme VIH/SIDA de l'UPGC">
+          <Link href="/" className="flex items-center gap-2 shrink-0" aria-label="Accueil de la plateforme VIH/SIDA de l'UPGC">
             <Image src="/images/logo-upgc.png" alt="Logo de l'Université Peleforo GON COULIBALY" width={52} height={52} priority className="h-12 w-12 object-contain" />
             <Image src="/images/logo-ufr-sb.png" alt="Logo de l'UFR des Sciences Biologiques" width={70} height={52} priority className="h-12 w-auto object-contain hidden sm:block" />
             <span className="leading-tight hidden md:block">
               <span className="block font-titre font-extrabold text-bleu-fonce text-[15px]">Stop VIH/SIDA</span>
-              <span className="block text-xs text-slate-600">UFR des Sciences Biologiques — UPGC</span>
+              <span className="block text-xs text-slate-600">UFR des Sciences Biologiques · UPGC</span>
             </span>
           </Link>
           <NavPrincipale className="hidden xl:flex flex-1" />

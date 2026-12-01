@@ -42,7 +42,7 @@ export default function CarteCentres({ centres, selection, onSelect, position }:
     marqueurs.current.clear();
     centres.forEach((c) => {
       const m = L.marker([c.latitude, c.longitude], { icon: icone("#C8102E"), title: c.nom, alt: c.nom })
-        .bindPopup(`<strong>${esc(c.nom)}</strong><br>${esc(c.type)}<br>${esc(c.ville)} — ${esc(c.region)}<br><a href="#centre-${esc(c.id)}">Voir la fiche</a>`)
+        .bindPopup(`<strong>${esc(c.nom)}</strong><br>${esc(c.type)}<br>${esc(c.ville)}, ${esc(c.region)}<br><a href="#centre-${esc(c.id)}">Voir la fiche</a>`)
         .on("click", () => onSelect(c.id));
       m.addTo(couche.current!);
       marqueurs.current.set(c.id, m);

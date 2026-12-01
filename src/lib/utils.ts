@@ -14,7 +14,7 @@ export function lienAppel(telephone: string) {
 }
 
 export function formatDate(d: Date | string | null | undefined, withTime = false) {
-  if (!d) return "—";
+  if (!d) return "";
   const date = typeof d === "string" ? new Date(d) : d;
   return date.toLocaleDateString("fr-FR", {
     day: "numeric",
@@ -26,7 +26,7 @@ export function formatDate(d: Date | string | null | undefined, withTime = false
 }
 
 export const SITE = {
-  nom: "VIH/SIDA — S'informer, se protéger, se faire dépister",
+  nom: "VIH/SIDA : s'informer, se protéger, se faire dépister",
   nomCourt: "Plateforme VIH/SIDA UPGC",
   slogan: "Informés, dépistés, solidaires : ensemble contre le VIH",
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",

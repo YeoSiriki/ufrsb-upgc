@@ -18,7 +18,7 @@ export default async function Page() {
           {t.map((x) => (
             <figure key={x.id} className="rounded-2xl bg-slate-50 p-6 border-l-4 border-rouge">
               <blockquote className="text-lg italic">« {x.contenu} »</blockquote>
-              <figcaption className="mt-3 text-sm font-semibold">{x.auteurAffiche} <span className="text-slate-600 font-normal">— {x.profil}</span></figcaption>
+              <figcaption className="mt-3 text-sm font-semibold">{x.auteurAffiche}<span className="text-slate-600 font-normal">, {x.profil}</span></figcaption>
             </figure>
           ))}
         </div>

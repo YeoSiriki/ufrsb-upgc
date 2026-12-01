@@ -2,7 +2,7 @@ import { Ruban } from "./Ruban";
 
 const FONDS = { rouge: "from-rouge to-rouge-fonce", bleu: "from-bleu to-bleu-fonce", vert: "from-vert to-vert-fonce" } as const;
 
-export function Hero({ titre, sousTitre, couleur = "bleu", children }: { titre: string; sousTitre?: string; couleur?: keyof typeof FONDS; children?: React.ReactNode }) {
+export function Hero({ titre, sousTitre, couleur = "bleu", children }: { titre: React.ReactNode; sousTitre?: string; couleur?: keyof typeof FONDS; children?: React.ReactNode }) {
   return (
     <section className={`bg-gradient-to-br ${FONDS[couleur]} text-white`}>
       <div className="mx-auto max-w-7xl px-4 py-10 md:py-14 flex items-center gap-6">

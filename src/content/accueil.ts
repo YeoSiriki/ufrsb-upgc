@@ -40,7 +40,7 @@ export const RESEAUX_SOCIAUX = [
 ];
 
 export const LIENS_OFFICIELS = [
-  { nom: "Organisation mondiale de la Santé — VIH", url: "https://www.who.int/fr/health-topics/hiv-aids" },
+  { nom: "Organisation mondiale de la Santé : VIH", url: "https://www.who.int/fr/health-topics/hiv-aids" },
   { nom: "ONUSIDA", url: "https://www.unaids.org/fr" },
-  { nom: "ONUSIDA — Dernières statistiques", url: "https://www.unaids.org/fr/resources/fact-sheet" },
+  { nom: "ONUSIDA : dernières statistiques", url: "https://www.unaids.org/fr/resources/fact-sheet" },
 ];

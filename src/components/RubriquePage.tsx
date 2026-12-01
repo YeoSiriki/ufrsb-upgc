@@ -25,7 +25,7 @@ export function RubriquePage({ r, apres }: { r: Rubrique; apres?: React.ReactNod
             </section>
           ))}
           {apres}
-          <Partage titre={`${r.titre} — Plateforme VIH/SIDA UPGC`} />
+          <Partage titre={`${r.titre} | Plateforme VIH/SIDA UPGC`} />
           <Sources sources={r.sources} miseAJour={r.miseAJour} />
         </div>
       </div>

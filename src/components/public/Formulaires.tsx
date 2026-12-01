@@ -52,7 +52,7 @@ export function FormSignalement({ types, centre, typeInitial, centres }: { types
         <select name="type" defaultValue={typeInitial && types[typeInitial] ? typeInitial : centre ? "adresse" : "info-medicale"} className={champ}>{Object.entries(types).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
       </label>
       <label className="block font-semibold">Centre concerné (le cas échéant)
-        <select name="centre" defaultValue={centre || ""} className={champ}><option value="">— Aucun —</option>{centres.map((c) => <option key={c.slug} value={c.slug}>{c.nom}</option>)}</select>
+        <select name="centre" defaultValue={centre || ""} className={champ}><option value="">Aucun</option>{centres.map((c) => <option key={c.slug} value={c.slug}>{c.nom}</option>)}</select>
       </label>
       <label className="block font-semibold">Page ou lien concerné<input name="pageUrl" maxLength={500} className={champ} placeholder="Ex. adresse de la page ou du lien inaccessible" /></label>
       <label className="block font-semibold">Description <span aria-hidden="true">*</span><textarea name="description" required minLength={5} maxLength={3000} rows={5} className={champ} placeholder="Décrivez l'information incorrecte et, si possible, la bonne information." /></label>

@@ -13,7 +13,7 @@ import { lirePhoto } from "@/lib/photos";
 import { lireDeroule } from "@/lib/programme";
 import { formatDate } from "@/lib/utils";
 
-export const metadata: Metadata = { title: `${JOURNEE_MONDIALE.edition} Journée mondiale de lutte contre le sida — 1er décembre 2026`, description: `Thème de l'année : « ${JOURNEE_MONDIALE.theme} ». Cérémonie de montée des couleurs, objectifs, activités et messages de sensibilisation de l'UFR des Sciences Biologiques de l'UPGC.` };
+export const metadata: Metadata = { title: `${JOURNEE_MONDIALE.edition} Journée mondiale de lutte contre le sida, 1er décembre 2026`, description: `Thème de l'année : « ${JOURNEE_MONDIALE.theme} ». Cérémonie de montée des couleurs, objectifs, activités et messages de sensibilisation de l'UFR des Sciences Biologiques de l'UPGC.` };
 export const revalidate = 60;
 
 const MESSAGES = [
@@ -34,7 +34,7 @@ export default async function Page() {
   const jourCeremonie = ceremonie?.dateDebut.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "Africa/Abidjan" }).replace(/\b1 /, "1er ");
   return (
     <>
-      <Hero titre={`1er décembre 2026 — ${JOURNEE_MONDIALE.edition} Journée mondiale de lutte contre le sida`} sousTitre={`Cérémonie de montée des couleurs de l'UFR des Sciences Biologiques${jourCeremonie ? ` le ${jourCeremonie}` : ""}, Université Peleforo GON COULIBALY, Korhogo.`} couleur="rouge">
+      <Hero titre={<><span className="block">1er décembre 2026</span><span className="block">{JOURNEE_MONDIALE.edition} Journée mondiale de lutte contre le sida</span></>} sousTitre={`Cérémonie de montée des couleurs de l'UFR des Sciences Biologiques${jourCeremonie ? ` le ${jourCeremonie}` : ""}, Université Peleforo GON COULIBALY, Korhogo.`} couleur="rouge">
         <p className="mt-6 inline-block rounded-2xl bg-white/15 px-5 py-3 ring-1 ring-white/30">
           <span className="block text-sm font-bold uppercase tracking-wider text-white/85">Thème de l&apos;année</span>
           <span className="block text-2xl font-extrabold leading-tight md:text-3xl">« {JOURNEE_MONDIALE.theme} »</span>
@@ -68,7 +68,7 @@ export default async function Page() {
             {articles.length > 0 && <ul className="mt-4 space-y-2">{articles.map((a) => <li key={a.id}><Link className="text-bleu underline" href={`/actualites/${a.slug}`}>{a.titre}</Link></li>)}</ul>}
             <p className="mt-4"><Link href="/realisations" className="font-bold text-bleu underline">Revoir les cérémonies et réalisations de l'UFR →</Link></p>
           </section>
-          <div className="mt-10"><Partage titre={`1er décembre : ${JOURNEE_MONDIALE.edition} Journée mondiale de lutte contre le sida — « ${JOURNEE_MONDIALE.theme} » — UPGC`} /></div>
+          <div className="mt-10"><Partage titre={`${JOURNEE_MONDIALE.edition} Journée mondiale de lutte contre le sida : « ${JOURNEE_MONDIALE.theme} » (UPGC)`} /></div>
         </div>
         <aside>
           <div className="rounded-3xl bg-bleu-fonce text-white p-6">

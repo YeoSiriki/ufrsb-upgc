@@ -32,7 +32,7 @@ export default async function Page() {
             <Link href={`/evenements/${e.slug}`} className="rounded-full border-2 border-bleu px-5 py-2 font-bold text-bleu hover:bg-bleu-clair">Détails de l'événement</Link>
             <Link href="/realisations" className="rounded-full border-2 border-bleu px-5 py-2 font-bold text-bleu hover:bg-bleu-clair">Réalisations de l'UFR</Link>
           </div>
-          <div className="mt-8"><Partage titre={`Programme du jour — ${e.titre}`} /></div>
+          <div className="mt-8"><Partage titre={`Programme du jour : ${e.titre}`} /></div>
         </>}
       </div>
     </>

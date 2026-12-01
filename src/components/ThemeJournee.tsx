@@ -21,7 +21,7 @@ export function AppelDoyen({ className = "" }: { className?: string }) {
   return (
     <figure className={`rounded-3xl border-s-8 border-rouge bg-white p-6 shadow-sm md:p-8 ${className}`}>
       <blockquote className="text-xl font-bold leading-snug text-bleu-fonce md:text-2xl">« {JOURNEE_MONDIALE.appel} »</blockquote>
-      <figcaption className="mt-3 font-semibold text-slate-600">— {JOURNEE_MONDIALE.auteurAppel}</figcaption>
+      <figcaption className="mt-3 font-semibold text-slate-600">{JOURNEE_MONDIALE.auteurAppel}</figcaption>
     </figure>
   );
 }

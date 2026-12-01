@@ -6,7 +6,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
-  title: { default: "Plateforme VIH/SIDA — UFR des Sciences Biologiques, UPGC", template: "%s — Plateforme VIH/SIDA UPGC" },
+  title: { default: "Plateforme VIH/SIDA de l'UFR des Sciences Biologiques (UPGC)", template: "%s | Plateforme VIH/SIDA UPGC" },
   description: "Informations fiables sur le VIH/SIDA, prévention, dépistage, traitement et annuaire des centres de dépistage en Côte d'Ivoire. Une initiative de l'UFR des Sciences Biologiques de l'Université Peleforo GON COULIBALY.",
   openGraph: { type: "website", locale: "fr_CI", siteName: "Plateforme VIH/SIDA UPGC" },
 };

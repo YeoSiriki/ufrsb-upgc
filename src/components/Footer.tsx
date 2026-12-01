@@ -48,7 +48,7 @@ export async function Footer() {
       <div className="border-t border-white/15">
         {/* pb-20 : le bouton de musique, fixé en bas de l'écran, ne cache pas cette ligne */}
         <div className="mx-auto max-w-7xl px-4 pt-4 pb-20 text-xs text-blue-200 flex flex-wrap gap-2 justify-between">
-          <p>© 2026 Université Peleforo GON COULIBALY — UFR des Sciences Biologiques.</p>
+          <p>© 2026 Université Peleforo GON COULIBALY, UFR des Sciences Biologiques.</p>
           <p>Cette plateforme informe et oriente ; elle ne remplace pas une consultation médicale.</p>
         </div>
       </div>

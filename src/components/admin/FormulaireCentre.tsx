@@ -25,13 +25,13 @@ export function FormulaireCentre({ v, action, lectureSeule, cree }: { v: V; acti
         <div className="grid gap-4 md:grid-cols-2">
           <label className="block text-sm font-semibold md:col-span-2">Nom de la structure *<input name="nom" required defaultValue={v.nom} className={inp} /></label>
           <label className="block text-sm font-semibold">Type de structure *
-            <select name="type" required defaultValue={v.type ?? ""} className={inp}><option value="" disabled>—</option>{[...new Set([...TYPES_STRUCTURE, ...(v.type ? [v.type] : [])])].map((t) => <option key={t}>{t}</option>)}</select>
+            <select name="type" required defaultValue={v.type ?? ""} className={inp}><option value="" disabled>Choisir…</option>{[...new Set([...TYPES_STRUCTURE, ...(v.type ? [v.type] : [])])].map((t) => <option key={t}>{t}</option>)}</select>
           </label>
           <label className="block text-sm font-semibold">District *
-            <select name="district" required value={district} onChange={(e) => setDistrict(e.target.value)} className={inp}><option value="" disabled>—</option>{DISTRICTS.map((d) => <option key={d.nom}>{d.nom}</option>)}</select>
+            <select name="district" required value={district} onChange={(e) => setDistrict(e.target.value)} className={inp}><option value="" disabled>Choisir…</option>{DISTRICTS.map((d) => <option key={d.nom}>{d.nom}</option>)}</select>
           </label>
           <label className="block text-sm font-semibold">Région *
-            <select name="region" required defaultValue={v.region ?? ""} key={district} className={inp}><option value="">—</option>{regions.map((r) => <option key={r}>{r}</option>)}</select>
+            <select name="region" required defaultValue={v.region ?? ""} key={district} className={inp}><option value="">Choisir…</option>{regions.map((r) => <option key={r}>{r}</option>)}</select>
           </label>
           <label className="block text-sm font-semibold">Département *<input name="departement" required defaultValue={v.departement} className={inp} /></label>
           <label className="block text-sm font-semibold">Ville ou commune *<input name="ville" required defaultValue={v.ville} className={inp} /></label>
@@ -42,7 +42,7 @@ export function FormulaireCentre({ v, action, lectureSeule, cree }: { v: V; acti
           <label className="block text-sm font-semibold md:col-span-2">Gratuité / coût (uniquement si vérifié)<input name="coutInfo" defaultValue={v.coutInfo ?? ""} className={inp} /></label>
         </div>
         <div>
-          <p className="text-sm font-semibold">Coordonnées GPS * <span className="font-normal text-slate-500">— saisissez-les ou cliquez sur la carte</span></p>
+          <p className="text-sm font-semibold">Coordonnées GPS * <span className="font-normal text-slate-500">(saisissez-les ou cliquez sur la carte)</span></p>
           <div className="mt-1 grid gap-3 sm:grid-cols-2">
             <input name="latitude" required value={lat} onChange={(e) => setLat(e.target.value)} placeholder="Latitude (ex. 9.4580)" className={inp} inputMode="decimal" />
             <input name="longitude" required value={lng} onChange={(e) => setLng(e.target.value)} placeholder="Longitude (ex. -5.6296)" className={inp} inputMode="decimal" />

@@ -34,7 +34,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   return (
     <div>
       {sp.refus && <Message>Votre rôle ne permet pas d'accéder à cette section.</Message>}
-      <Titre>Bonjour {u.name} <span className="text-base font-normal text-slate-500">— {ROLE_LABELS[u.role]}</span></Titre>
+      <Titre>Bonjour {u.name} <span className="text-base font-normal text-slate-500">({ROLE_LABELS[u.role]})</span></Titre>
       {u.role === "ADMIN" && <ListeMiseEnLigne />}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {ind.map(([l, v, h]) => <Link key={l} href={h}><Carte className="hover:ring-2 ring-bleu"><p className="text-sm text-slate-600">{l}</p><p className="text-3xl font-black text-bleu-fonce mt-1">{v}</p></Carte></Link>)}

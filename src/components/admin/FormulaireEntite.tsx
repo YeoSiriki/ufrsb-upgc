@@ -44,7 +44,7 @@ export function FormulaireEntite({ champs, valeurs, action, lectureSeule, peutVa
             {c.label}{c.requis && " *"}
             {c.type === "select" ? (
               <select name={c.nom} defaultValue={(v as string) ?? ""} required={c.requis} disabled={dis} className={inp}>
-                {!c.requis && <option value="">—</option>}
+                {!c.requis && <option value="">Aucune</option>}
                 {(c.optionsResolues ?? []).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
               </select>
             ) : c.type === "textarea" || c.type === "markdown" || c.type === "liste" ? (

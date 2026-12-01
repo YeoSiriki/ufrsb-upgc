@@ -23,7 +23,7 @@ export default async function Accueil() {
         <div className="relative mx-auto max-w-7xl px-4 py-14 md:py-20 grid gap-10 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] items-center">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-sm font-semibold ring-1 ring-white/25">
-              <span className="h-2 w-2 rounded-full bg-rouge" /> {JOURNEE_MONDIALE.edition} Journée mondiale de lutte contre le sida — 1er décembre 2026
+              <span className="h-2 w-2 rounded-full bg-rouge" /> {JOURNEE_MONDIALE.edition} Journée mondiale de lutte contre le sida · 1er décembre 2026
             </p>
             <h1 className="mt-5 text-4xl md:text-6xl font-extrabold leading-[1.05] text-balance">Informés, dépistés, solidaires : ensemble contre le VIH</h1>
             <p className="mt-5 text-lg md:text-xl text-blue-100 max-w-2xl">
@@ -43,7 +43,7 @@ export default async function Accueil() {
                 <Image src="/images/logo-ufr-sb.png" alt="Logo de l'UFR des Sciences Biologiques" width={130} height={96} className="h-20 w-auto object-contain" />
               </div>
               <p className="mt-5 text-center font-titre font-extrabold text-xl text-bleu-fonce">UFR des Sciences Biologiques</p>
-              <p className="text-center text-sm text-slate-600">Université Peleforo GON COULIBALY — Korhogo</p>
+              <p className="text-center text-sm text-slate-600">Université Peleforo GON COULIBALY, Korhogo</p>
               <div className="mt-5 grid grid-cols-3 gap-2 text-center text-xs font-semibold">
                 <span className="rounded-lg bg-rouge-clair text-rouge py-2">S'informer</span>
                 <span className="rounded-lg bg-vert-clair text-vert-fonce py-2">Se protéger</span>
@@ -137,7 +137,7 @@ export default async function Accueil() {
           <div>
             <h2 className="text-3xl font-extrabold">Où se faire dépister en Côte d'Ivoire ?</h2>
             <p className="mt-3 text-lg text-white/90">Recherchez une structure par ville, région, district ou à proximité de vous, et obtenez l'itinéraire. Seules les structures dont les informations ont été vérifiées sont affichées.</p>
-            <p className="mt-2 text-sm text-white/80">{centres.length} structure(s) vérifiée(s) référencée(s) à ce jour — l'annuaire s'enrichit au fil des vérifications.</p>
+            <p className="mt-2 text-sm text-white/80">{centres.length} structure(s) vérifiée(s) référencée(s) à ce jour. L'annuaire s'enrichit au fil des vérifications.</p>
           </div>
           <Link href="/centres" className="rounded-full bg-white text-rouge px-7 py-4 text-lg font-extrabold text-center">Ouvrir la carte</Link>
         </div>

@@ -13,7 +13,7 @@ async function charger(slug: string) {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const c = await charger((await params).slug);
-  return { title: c ? `${c.nom} — dépistage du VIH` : "Centre introuvable" };
+  return { title: c ? `${c.nom} : dépistage du VIH` : "Centre introuvable" };
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
