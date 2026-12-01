@@ -17,7 +17,7 @@ export const PREVENTION_CARTES = [
 // PNLS et Ministère : présentés comme références (recommandations nationales suivies), pas comme partenaires,
 // tant qu'aucun partenariat n'est formalisé.
 export const PARTENAIRES = [
-  { nom: "Université Peleforo Gon Coulibaly (UPGC)", role: "Structure porteuse" },
+  { nom: "Université Peleforo GON COULIBALY (UPGC)", role: "Structure porteuse" },
   { nom: "UFR des Sciences Biologiques", role: "Structure initiatrice" },
   { nom: "Programme National de Lutte contre le Sida (PNLS)", role: "Référence nationale" },
   { nom: "Ministère de la Santé, de l'Hygiène publique et de la CMU", role: "Autorité sanitaire nationale" },

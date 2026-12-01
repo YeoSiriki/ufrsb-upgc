@@ -92,8 +92,8 @@ async function main() {
       data: {
         slug: "ceremonie-montee-des-couleurs-7-decembre-2026",
         titre: "Cérémonie de montée des couleurs — Journée mondiale de lutte contre le sida",
-        description: "Cérémonie organisée par l'UFR des Sciences Biologiques à l'Université Peleforo Gon Coulibaly, à l'occasion de la Journée mondiale de lutte contre le sida et du lancement de la plateforme.",
-        lieu: "Université Peleforo Gon Coulibaly, Korhogo",
+        description: "Cérémonie organisée par l'UFR des Sciences Biologiques à l'Université Peleforo GON COULIBALY, à l'occasion de la Journée mondiale de lutte contre le sida et du lancement de la plateforme.",
+        lieu: "Université Peleforo GON COULIBALY, Korhogo",
         dateDebut: new Date("2026-12-07T08:00:00Z"), // lundi 7 décembre 2026 (cérémonie de l'UFR)
         statut: "PUBLIE",
       },
@@ -106,7 +106,7 @@ async function main() {
         slug: "lancement-plateforme-vih-sida-upgc",
         titre: "L'UFR des Sciences Biologiques lance sa plateforme d'information sur le VIH/SIDA",
         resume: "À l'occasion de la Journée mondiale de lutte contre le sida du 1er décembre 2026, l'UPGC met en ligne une plateforme d'information, de sensibilisation et d'orientation vers le dépistage.",
-        contenu: "À l'occasion de la **Journée mondiale de lutte contre le sida**, l'UFR des Sciences Biologiques de l'Université Peleforo Gon Coulibaly lance une plateforme web destinée aux étudiants, aux jeunes et à toute la population.\n\nLa plateforme propose :\n\n- des informations fiables sur le VIH et le sida, rédigées à partir des publications de l'OMS, de l'ONUSIDA et des recommandations nationales ;\n- un annuaire et une carte des structures de dépistage, alimentés au fur et à mesure des vérifications ;\n- un quiz, une rubrique « Mythes et réalités » et des ressources à télécharger.\n\nLa plateforme ne collecte aucune donnée de santé.",
+        contenu: "À l'occasion de la **Journée mondiale de lutte contre le sida**, l'UFR des Sciences Biologiques de l'Université Peleforo GON COULIBALY lance une plateforme web destinée aux étudiants, aux jeunes et à toute la population.\n\nLa plateforme propose :\n\n- des informations fiables sur le VIH et le sida, rédigées à partir des publications de l'OMS, de l'ONUSIDA et des recommandations nationales ;\n- un annuaire et une carte des structures de dépistage, alimentés au fur et à mesure des vérifications ;\n- un quiz, une rubrique « Mythes et réalités » et des ressources à télécharger.\n\nLa plateforme ne collecte aucune donnée de santé.",
         categorie: "actualite",
         statut: "PUBLIE",
         datePublication: new Date("2026-11-27T08:00:00Z"),
@@ -128,7 +128,7 @@ async function main() {
 
   await prisma.parametre.upsert({ where: { cle: "contact_email" }, update: {}, create: { cle: "contact_email", valeur: "À renseigner (adresse officielle de l'UFR)" } });
   await prisma.parametre.upsert({ where: { cle: "contact_telephone" }, update: {}, create: { cle: "contact_telephone", valeur: "À renseigner" } });
-  await prisma.parametre.upsert({ where: { cle: "contact_adresse" }, update: {}, create: { cle: "contact_adresse", valeur: "UFR des Sciences Biologiques, Université Peleforo Gon Coulibaly, BP 1328 Korhogo, Côte d'Ivoire" } });
+  await prisma.parametre.upsert({ where: { cle: "contact_adresse" }, update: {}, create: { cle: "contact_adresse", valeur: "UFR des Sciences Biologiques, Université Peleforo GON COULIBALY, BP 1328 Korhogo, Côte d'Ivoire" } });
   await prisma.parametre.upsert({ where: { cle: "responsables_scientifiques" }, update: {}, create: { cle: "responsables_scientifiques", valeur: "À désigner par l'UFR des Sciences Biologiques" } });
 
   console.log("Seed terminé. Comptes :", comptes.map((c) => `${c.email} (${c.role})`).join(", "));

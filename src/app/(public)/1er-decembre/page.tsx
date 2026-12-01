@@ -32,7 +32,7 @@ export default async function Page() {
   const jourCeremonie = ceremonie?.dateDebut.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "Africa/Abidjan" }).replace(/\b1 /, "1er ");
   return (
     <>
-      <Hero titre="1er décembre 2026 — Journée mondiale de lutte contre le sida" sousTitre={`Cérémonie de montée des couleurs de l'UFR des Sciences Biologiques${jourCeremonie ? ` le ${jourCeremonie}` : ""}, Université Peleforo Gon Coulibaly, Korhogo.`} couleur="rouge" />
+      <Hero titre="1er décembre 2026 — Journée mondiale de lutte contre le sida" sousTitre={`Cérémonie de montée des couleurs de l'UFR des Sciences Biologiques${jourCeremonie ? ` le ${jourCeremonie}` : ""}, Université Peleforo GON COULIBALY, Korhogo.`} couleur="rouge" />
       <div className="mx-auto max-w-7xl px-4 py-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="min-w-0">
           {ceremonie && (

@@ -30,7 +30,7 @@ export const SITE = {
   nomCourt: "Plateforme VIH/SIDA UPGC",
   slogan: "Informés, dépistés, solidaires : ensemble contre le VIH",
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
-  universite: "Université Peleforo Gon Coulibaly (UPGC)",
+  universite: "Université Peleforo GON COULIBALY (UPGC)",
   ufr: "UFR des Sciences Biologiques",
   ville: "Korhogo, Côte d'Ivoire",
 };

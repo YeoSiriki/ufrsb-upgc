@@ -6,7 +6,7 @@ import { getRealisations, getRubriques } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Réalisations de l'UFR",
-  description: "Projets, fabrications, cérémonies et distinctions de l'UFR des Sciences Biologiques de l'Université Peleforo Gon Coulibaly.",
+  description: "Projets, fabrications, cérémonies et distinctions de l'UFR des Sciences Biologiques de l'Université Peleforo GON COULIBALY.",
 };
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ rubrique?: string }> }) {

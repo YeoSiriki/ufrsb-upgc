@@ -1,6 +1,6 @@
 # Plateforme VIH/SIDA — UFR des Sciences Biologiques, UPGC
 
-Plateforme web de sensibilisation, d'information et d'orientation sur le VIH/SIDA en Côte d'Ivoire, portée par l'Université Peleforo Gon Coulibaly (Korhogo) et lancée pour la Journée mondiale de lutte contre le sida du 1er décembre 2026.
+Plateforme web de sensibilisation, d'information et d'orientation sur le VIH/SIDA en Côte d'Ivoire, portée par l'Université Peleforo GON COULIBALY (Korhogo) et lancée pour la Journée mondiale de lutte contre le sida du 1er décembre 2026.
 
 ## Documentation technique
 

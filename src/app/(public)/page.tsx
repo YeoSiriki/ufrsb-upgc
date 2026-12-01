@@ -26,7 +26,7 @@ export default async function Accueil() {
             </p>
             <h1 className="mt-5 text-4xl md:text-6xl font-extrabold leading-[1.05] text-balance">Informés, dépistés, solidaires : ensemble contre le VIH</h1>
             <p className="mt-5 text-lg md:text-xl text-blue-100 max-w-2xl">
-              La plateforme de l'UFR des Sciences Biologiques de l'Université Peleforo Gon Coulibaly pour comprendre le VIH/SIDA, se protéger, se faire dépister et lutter contre la stigmatisation en Côte d'Ivoire.
+              La plateforme de l'UFR des Sciences Biologiques de l'Université Peleforo GON COULIBALY pour comprendre le VIH/SIDA, se protéger, se faire dépister et lutter contre la stigmatisation en Côte d'Ivoire.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/centres" className="rounded-full bg-rouge px-6 py-3.5 text-lg font-bold shadow-lg hover:bg-rouge-fonce ring-2 ring-white/30">Trouver un centre de dépistage</Link>
@@ -42,7 +42,7 @@ export default async function Accueil() {
                 <Image src="/images/logo-ufr-sb.png" alt="Logo de l'UFR des Sciences Biologiques" width={130} height={96} className="h-20 w-auto object-contain" />
               </div>
               <p className="mt-5 text-center font-titre font-extrabold text-xl text-bleu-fonce">UFR des Sciences Biologiques</p>
-              <p className="text-center text-sm text-slate-600">Université Peleforo Gon Coulibaly — Korhogo</p>
+              <p className="text-center text-sm text-slate-600">Université Peleforo GON COULIBALY — Korhogo</p>
               <div className="mt-5 grid grid-cols-3 gap-2 text-center text-xs font-semibold">
                 <span className="rounded-lg bg-rouge-clair text-rouge py-2">S'informer</span>
                 <span className="rounded-lg bg-vert-clair text-vert-fonce py-2">Se protéger</span>

@@ -37,7 +37,7 @@ export default async function Page() {
   const p = await getParametresPublics();
   // Éditeur, directeur de la publication et hébergeur : renseignés dans Administration › Paramètres
   const mentions = [
-    `### Éditeur\nUniversité Peleforo Gon Coulibaly — UFR des Sciences Biologiques, Korhogo, Côte d'Ivoire.${p.contact_adresse ? `\n\nAdresse : ${p.contact_adresse}` : ""}`,
+    `### Éditeur\nUniversité Peleforo GON COULIBALY — UFR des Sciences Biologiques, Korhogo, Côte d'Ivoire.${p.contact_adresse ? `\n\nAdresse : ${p.contact_adresse}` : ""}`,
     p.directeur_publication && `### Directeur de la publication\n${p.directeur_publication}`,
     p.hebergeur && `### Hébergement\n${p.hebergeur}`,
   ].filter(Boolean).join("\n\n");

@@ -8,7 +8,7 @@ export async function ReseauxSociaux({ avecNoms = false, className = "" }: { ave
     <ul className={`flex flex-wrap gap-2 ${className}`}>
       {reseaux.map((r) => (
         <li key={r.cle}>
-          <a href={r.url} target="_blank" rel="noopener noreferrer" aria-label={avecNoms ? undefined : `Université Peleforo Gon Coulibaly sur ${r.nom} (nouvel onglet)`}
+          <a href={r.url} target="_blank" rel="noopener noreferrer" aria-label={avecNoms ? undefined : `Université Peleforo GON COULIBALY sur ${r.nom} (nouvel onglet)`}
             className={avecNoms
               ? "inline-flex items-center gap-2 rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-bleu-fonce hover:bg-bleu-clair"
               : "grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white hover:bg-white hover:text-bleu-fonce"}>
