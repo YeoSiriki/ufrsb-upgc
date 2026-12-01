@@ -41,3 +41,20 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 storage/
+
+# Fichiers de travail déposés à la racine (documents reçus, listes de centres, textes à coller dans
+# l'administration) et sauvegardes de la base : jamais sur GitHub, le dépôt est public.
+# Seule la racine est visée : public/modele-import-centres.csv et prisma/migrations/*.sql restent suivis.
+/*.doc
+/*.docx
+/*.pdf
+/*.csv
+/*.xls
+/*.xlsx
+/*.odt
+/*.ods
+/contenu-*.md
+/*.sql
+/*.dump
+/*.backup
+*.sql.gz
