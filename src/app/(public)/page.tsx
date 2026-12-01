@@ -5,7 +5,8 @@ import { CarteRealisation } from "@/components/CarteRealisation";
 import { Compteur } from "@/components/Compteur";
 import { Ruban } from "@/components/Ruban";
 import { getArticles, getCentresPublics, getEvenementDuJour, getRealisations, getRessources, getRubriques, getStatistiques } from "@/lib/data";
-import { PARTENAIRES, PREVENTION_CARTES, SAVIEZ_VOUS } from "@/content/accueil";
+import { AppelDoyen, BandeauTheme } from "@/components/ThemeJournee";
+import { JOURNEE_MONDIALE, PARTENAIRES, PREVENTION_CARTES, SAVIEZ_VOUS } from "@/content/accueil";
 import { formatDate } from "@/lib/utils";
 
 export const revalidate = 300;
@@ -22,7 +23,7 @@ export default async function Accueil() {
         <div className="relative mx-auto max-w-7xl px-4 py-14 md:py-20 grid gap-10 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] items-center">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-sm font-semibold ring-1 ring-white/25">
-              <span className="h-2 w-2 rounded-full bg-rouge" /> Journée mondiale de lutte contre le sida — 1er décembre 2026
+              <span className="h-2 w-2 rounded-full bg-rouge" /> {JOURNEE_MONDIALE.edition} Journée mondiale de lutte contre le sida — 1er décembre 2026
             </p>
             <h1 className="mt-5 text-4xl md:text-6xl font-extrabold leading-[1.05] text-balance">Informés, dépistés, solidaires : ensemble contre le VIH</h1>
             <p className="mt-5 text-lg md:text-xl text-blue-100 max-w-2xl">
@@ -52,6 +53,8 @@ export default async function Accueil() {
           </div>
         </div>
       </section>
+
+      <BandeauTheme />
 
       {/* Présentation succincte */}
       <section className="mx-auto max-w-7xl px-4 py-14 grid gap-8 md:grid-cols-3">
@@ -186,9 +189,10 @@ export default async function Accueil() {
             <Ruban className="h-14 w-10 mx-auto mt-2" />
           </div>
           <div>
-            <h2 className="text-3xl font-extrabold text-bleu-fonce">La Journée mondiale de lutte contre le sida</h2>
-            <p className="mt-3 text-lg">Célébrée chaque 1er décembre depuis 1988, elle rappelle l'importance de la prévention, du dépistage, de l'accès aux traitements et de la solidarité avec les personnes vivant avec le VIH. En 2026, l'UFR des Sciences Biologiques de l'UPGC organise une cérémonie de montée des couleurs et lance cette plateforme.</p>
-            <Link href="/1er-decembre" className="mt-5 inline-block rounded-full bg-bleu text-white px-5 py-3 font-bold">Programme et activités →</Link>
+            <h2 className="text-3xl font-extrabold text-bleu-fonce">La {JOURNEE_MONDIALE.edition} Journée mondiale de lutte contre le sida</h2>
+            <p className="mt-3 text-lg">Célébrée chaque 1er décembre depuis 1988, elle rappelle l'importance de la prévention, du dépistage, de l'accès aux traitements et de la solidarité avec les personnes vivant avec le VIH. Le thème de cette {JOURNEE_MONDIALE.edition} édition est <strong>« {JOURNEE_MONDIALE.theme} »</strong> : l'accès aux services, aux ressources et au leadership politique. En 2026, l'UFR des Sciences Biologiques de l'UPGC organise une cérémonie de montée des couleurs et lance cette plateforme.</p>
+            <AppelDoyen className="mt-6" />
+            <Link href="/1er-decembre" className="mt-6 inline-block rounded-full bg-bleu text-white px-5 py-3 font-bold">Le thème, le programme et les activités →</Link>
           </div>
         </div>
       </section>
