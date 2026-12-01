@@ -6,7 +6,7 @@ import { Compteur } from "@/components/Compteur";
 import { Ruban } from "@/components/Ruban";
 import { getArticles, getCentresPublics, getEvenementDuJour, getRealisations, getRessources, getRubriques, getStatistiques } from "@/lib/data";
 import { AppelDoyen, BandeauTheme } from "@/components/ThemeJournee";
-import { JOURNEE_MONDIALE, PARTENAIRES, PREVENTION_CARTES, SAVIEZ_VOUS } from "@/content/accueil";
+import { CREDITS_SAVIEZ, JOURNEE_MONDIALE, PARTENAIRES, PREVENTION_CARTES, SAVIEZ_VOUS } from "@/content/accueil";
 import { formatDate } from "@/lib/utils";
 
 export const revalidate = 300;
@@ -99,15 +99,26 @@ export default async function Accueil() {
         <h2 id="saviez" className="text-3xl font-extrabold text-bleu-fonce">Le saviez-vous ?</h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {SAVIEZ_VOUS.map((s) => (
-            <Link key={s.titre} href={s.lien} className="group rounded-2xl border border-slate-200 p-5 hover:border-rouge hover:shadow-md transition">
-              <span className="grid h-11 w-11 place-items-center rounded-full bg-rouge-clair text-rouge" aria-hidden="true">
-                <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V17h5v-1.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3Z" /></svg>
-              </span>
-              <h3 className="mt-3 font-bold text-lg group-hover:text-rouge">{s.titre}</h3>
-              <p className="mt-2 text-slate-700 text-[15px]">{s.texte}</p>
+            <Link key={s.titre} href={s.lien} className="group overflow-hidden rounded-2xl border border-slate-200 hover:border-rouge hover:shadow-md transition">
+              {/* Photo d'illustration : le titre de la carte suffit aux lecteurs d'écran */}
+              <div className="overflow-hidden">
+                <Image src={s.photo} alt="" width={640} height={400} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="aspect-[16/10] w-full object-cover transition duration-300 group-hover:scale-105" />
+              </div>
+              <div className="p-5">
+                <h3 className="font-bold text-lg group-hover:text-rouge">{s.titre}</h3>
+                <p className="mt-2 text-slate-700 text-[15px]">{s.texte}</p>
+              </div>
             </Link>
           ))}
         </div>
+        <p className="mt-4 text-xs text-slate-500">
+          Photos via Wikimedia Commons :{" "}
+          {CREDITS_SAVIEZ.map((c, i) => (
+            <span key={c.source}>
+              <a href={c.source} target="_blank" rel="noopener noreferrer" className="underline hover:text-bleu">{c.sujet}</a>, {c.auteur} ({c.licenceUrl ? <a href={c.licenceUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-bleu">{c.licence}</a> : c.licence}){i < CREDITS_SAVIEZ.length - 1 ? " ; " : "."}
+            </span>
+          ))}
+        </p>
       </section>
 
       {/* Prévention */}

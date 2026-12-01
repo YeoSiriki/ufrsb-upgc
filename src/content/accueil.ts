@@ -1,8 +1,16 @@
+// Photos libres de Wikimedia Commons (dossier public/images/saviez), sans personne reconnaissable ; crédits affichés sous les cartes
 export const SAVIEZ_VOUS = [
-  { titre: "Le VIH-2 circule en Afrique de l'Ouest", texte: "Contrairement à la plupart des régions du monde, la Côte d'Ivoire connaît à la fois le VIH-1 et le VIH-2. Les tests doivent distinguer les deux.", lien: "/comprendre#vih" },
-  { titre: "Indétectable = Intransmissible", texte: "Une personne sous traitement efficace, dont la charge virale est indétectable, ne transmet pas le VIH par voie sexuelle.", lien: "/traitement#i-egal-i" },
-  { titre: "72 heures pour agir", texte: "Après une exposition au VIH, un traitement post-exposition peut être prescrit : il doit débuter au plus vite, au plus tard dans les 72 heures.", lien: "/prevention#apres-exposition" },
-  { titre: "Le moustique ne transmet pas le VIH", texte: "Ni les piqûres d'insectes, ni les repas partagés, ni les poignées de main ne transmettent le virus.", lien: "/comprendre#sans-risque" },
+  { titre: "Le VIH-2 circule en Afrique de l'Ouest", texte: "Contrairement à la plupart des régions du monde, la Côte d'Ivoire connaît à la fois le VIH-1 et le VIH-2. Les tests doivent distinguer les deux.", lien: "/comprendre#vih", photo: "/images/saviez/vih.webp" },
+  { titre: "Indétectable = Intransmissible", texte: "Une personne sous traitement efficace, dont la charge virale est indétectable, ne transmet pas le VIH par voie sexuelle.", lien: "/traitement#i-egal-i", photo: "/images/saviez/traitement.webp" },
+  { titre: "72 heures pour agir", texte: "Après une exposition au VIH, un traitement post-exposition peut être prescrit : il doit débuter au plus vite, au plus tard dans les 72 heures.", lien: "/prevention#apres-exposition", photo: "/images/saviez/72-heures.webp" },
+  { titre: "Le moustique ne transmet pas le VIH", texte: "Ni les piqûres d'insectes, ni les repas partagés, ni les poignées de main ne transmettent le virus.", lien: "/comprendre#sans-risque", photo: "/images/saviez/moustique.webp" },
+];
+
+export const CREDITS_SAVIEZ = [
+  { sujet: "particules de VIH au microscope électronique", auteur: "NIAID", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/deed.fr", source: "https://commons.wikimedia.org/wiki/File:HIV-1_virus_particles_colorized_scanning_electron_micrograph_-_111.jpg" },
+  { sujet: "comprimés antirétroviraux", auteur: "NIAID", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/deed.fr", source: "https://commons.wikimedia.org/wiki/File:Antiretroviral_Drugs_to_Treat_HIV_Infection_(32483530942).jpg" },
+  { sujet: "sablier", auteur: "John Morgan", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/deed.fr", source: "https://commons.wikimedia.org/wiki/File:Hourglass_with_sand.jpg" },
+  { sujet: "moustique", auteur: "CDC / James Gathany", licence: "domaine public", source: "https://commons.wikimedia.org/wiki/File:Anopheles_gambiae_mosquito_feeding_(CDC_PHIL_1354).jpg" },
 ];
 
 export const PREVENTION_CARTES = [
